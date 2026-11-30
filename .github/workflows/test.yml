@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Check formatting
-        uses: JohnnyMorganz/stylua-action@v5
+        uses: JohnnyMorganz/stylua-action@76fd70c03e6340ceaf673366712db9b20560b402 # v5.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Pinned: a new stylua can change the formatting.
@@ -34,7 +34,7 @@ jobs:
           args: --check .
 
       - name: Type check
-        uses: mrcjkb/lua-typecheck-action@v1
+        uses: mrcjkb/lua-typecheck-action@08d5ead5db7b1c8457aa7a0e566240b680b34588 # v1.1.0
         with:
           checklevel: Warning
           directories: |
@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
 
       - name: Run tests
-        uses: nvim-neorocks/nvim-busted-action@v1
+        uses: nvim-neorocks/nvim-busted-action@bbcfe82d35b8fb4660ef6ed4124e1fd9cef4688b # v1.2.0
         with:
           nvim_version: ${{ matrix.nvim }}
 
