@@ -46,6 +46,8 @@ jobs:
     name: Test (nvim ${{ matrix.nvim }})
     runs-on: ubuntu-latest
     needs: [lint]
+    # A hung Neovim must fail the job, not hold it for hours.
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false

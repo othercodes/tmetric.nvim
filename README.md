@@ -66,8 +66,7 @@ With lazy.nvim, put them in `opts`.
 ## Development
 
 ```sh
-luarocks install busted && luarocks install nlua
-busted
+luarocks test --local   # installs busted and nlua, then runs the specs
 stylua --check .
 ```
 
