@@ -1,0 +1,76 @@
+*tmetric.txt*  Open the TMetric TUI and start or stop timers from Neovim
+
+==============================================================================
+CONTENTS                                                    *tmetric-contents*
+
+  1. Requirements ............................ |tmetric-requirements|
+  2. Commands ................................ |tmetric-commands|
+  3. Mappings ................................ |tmetric-mappings|
+  4. Lua API ................................. |tmetric-api|
+  5. Configuration ........................... |tmetric-config|
+
+==============================================================================
+1. REQUIREMENTS                                         *tmetric-requirements*
+
+- Neovim 0.11 or later.
+- snacks.nvim (https://github.com/folke/snacks.nvim).
+- The `tmetric` executable on your PATH, signed in with `tmetric login`.
+  Install it with `brew install othercodes/tap/tmetric`.
+
+Run |:checkhealth| `tmetric` to check them.
+
+==============================================================================
+2. COMMANDS                                                 *tmetric-commands*
+
+                                                                    *:Tmetric*
+:Tmetric [ui]           Open `tmetric ui` in a floating window. Run it again
+                        to hide or show the window.
+
+:Tmetric start          Start a timer: ask for a description, then for a
+                        project from your list (or none). When a timer runs,
+                        ask before it stops. Cancel either question to start
+                        nothing.
+
+:Tmetric stop           Stop the running timer, after asking.
+
+:Tmetric status         Show the running timer.
+
+==============================================================================
+3. MAPPINGS                                                 *tmetric-mappings*
+
+The plugin maps no keys. It provides these |<Plug>| mappings in normal mode:
+
+  <Plug>(TmetricUi)        |:Tmetric| ui
+  <Plug>(TmetricStart)     |:Tmetric| start
+  <Plug>(TmetricStop)      |:Tmetric| stop
+  <Plug>(TmetricStatus)    |:Tmetric| status
+
+Example: >lua
+  vim.keymap.set("n", "<leader>Tu", "<Plug>(TmetricUi)")
+<
+==============================================================================
+4. LUA API                                                       *tmetric-api*
+
+require("tmetric").open()                                    *tmetric.open()*
+  Same as `:Tmetric ui`.
+
+require("tmetric").start()                                  *tmetric.start()*
+  Same as `:Tmetric start`.
+
+require("tmetric").stop()                                    *tmetric.stop()*
+  Same as `:Tmetric stop`.
+
+require("tmetric").status()                                *tmetric.status()*
+  Same as `:Tmetric status`.
+
+==============================================================================
+5. CONFIGURATION                                              *tmetric-config*
+
+require("tmetric").setup({opts})                            *tmetric.setup()*
+  Optional. Overrides the defaults: >lua
+    {
+      cmd = "tmetric", -- the executable
+      win = {},        -- window options for Snacks.terminal
+    }
+<
+ vim:tw=78:ts=8:ft=help:norl:
