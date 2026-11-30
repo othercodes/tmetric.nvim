@@ -1,0 +1,17 @@
+#!/bin/sh
+# A fake tmetric for the tests: it records its arguments and answers from
+# environment variables, so no test reaches the TMetric API.
+echo "$*" >> "$TMETRIC_FAKE_LOG"
+if [ -n "$TMETRIC_FAKE_FAIL" ]; then
+  echo "Error: $TMETRIC_FAKE_FAIL" >&2
+  exit 1
+fi
+case "$1 $2 $3" in
+  "--version  ") echo "tmetric version v0.1.0" ;;
+  "projects list --json") echo '[{"id":5,"name":"CLI","client":{"name":"Acme"}},{"id":6,"name":"Docs"}]' ;;
+  "timer status --json") echo "$TMETRIC_FAKE_STATUS" ;;
+  "timer status ") echo "No timer running." ;;
+  "timer start "*) echo "Started \"$3\"" >&2 ;;
+  "timer stop --yes") echo "Stopped \"standup\"" >&2 ;;
+  *) echo "unexpected: $*" >&2; exit 2 ;;
+esac
